@@ -1,0 +1,86 @@
+git config --global user.name "Your Name"     #set name
+git config --global user.email "your.email@example.com"       #set email
+git config --global core.editor "code --wait"    # Set VS Code as default editor
+git config --list                                # View all Git config
+
+
+git init                                          # Create a new local repo
+git clone <repo-url>                              # Clone a remote repo
+git clone <repo-url> <folder-name>                # Clone into a specific folder
+
+
+git status                                        # Check changes
+git log                                           # Show commit history
+git log --oneline --graph --decorate              # Pretty commit graph
+git diff                                          # See what changed
+
+
+git add <file>                                   # Stage a specific file
+git add .                                        # Stage all changed files
+git reset <file>                                 # Unstage a file
+git commit -m "Commit message"                   # Commit changes
+git commit -am "Quick commit for tracked files"  # Add + commit together
+
+
+git branch                                       # List all branches
+git branch <branch-name>                         # Create a new branch
+git checkout <branch-name>                       # Switch to a branch
+git checkout -b <branch-name>                    # Create + switch
+git merge <branch-name>                          # Merge into current branch
+git branch -d <branch-name>                      # Delete a branch
+
+
+git remote -v                                   # Show remotes
+git remote add origin <repo-url>                # Add remote repo
+git push -u origin main                         # Push first time
+git push                                        # Push changes
+git pull                                        # Fetch + merge
+git fetch                                       # Fetch only
+git pull origin main                            # Pull specific branch
+
+
+git restore <file>                              # Restore uncommitted changes
+git reset --soft HEAD~1                         # Undo last commit (keep changes)
+git reset --hard HEAD~1                         # Undo last commit (discard changes)
+git revert <commit-id>                          # Create new commit that undoes
+git clean -fd                                   # Delete untracked files/folders
+
+
+git show <commit-id>                            # Show details of a commit
+git blame <file>                                # Who changed each line
+git shortlog -s -n                              # Summary of commits by user
+
+
+git tag                                          # List tags
+git tag v1.0.0                                   # Create a tag
+git tag -a v1.0.0 -m "Release version 1.0.0"     # Annotated tag
+git push origin v1.0.0                           # Push tag to remote
+
+
+git stash                                        # Save uncommitted changes
+git stash list                                   # List all stashes
+git stash apply                                  # Reapply last stash
+git stash drop                                   # Delete last stash
+
+
+git rebase main                                 # Rebase current branch
+git cherry-pick <commit-id>                     # Copy one commit
+git merge --abort                               # Cancel a merge
+git rebase --abort                              # Cancel a rebase
+
+
+git rm <file>                                   # Remove a tracked file
+git mv <old-name> <new-name>                    # Rename or move a file
+
+
+ssh-keygen -t ed25519 -C "your.email@example.com"
+cat ~/.ssh/id_ed25519.pub                       # Copy and add to GitHub
+
+
+git pull origin main                            # 1. Get latest changes
+git checkout -b feature/new-feature             # 2. Create a new branch
+# make changes...
+git add .
+git commit -m "Add new feature"
+git push origin feature/new-feature             # 3. Push to remote
+# Open pull request (PR) on GitHub
